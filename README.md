@@ -18,12 +18,8 @@ A free and open source comics, manga and digital book server with OPDS support.
 | **Source** | [https://github.com/stumpapp/stump](https://github.com/stumpapp/stump) |
 | **Website** | [https://stumpapp.dev](https://stumpapp.dev) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
-
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -113,6 +109,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **Stump** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install stump
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -160,6 +164,11 @@ Open `http://<server>:10801` from another machine (the server's own browser can'
 | Port | Protocol | Description |
 |------|----------|-------------|
 | `10801` | TCP | Web UI |
+
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
