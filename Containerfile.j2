@@ -7,7 +7,7 @@ ARG UPSTREAM_URL
 
 RUN pkg update && pkg install -y \
     rust \
-    node24 npm-node24 yarn-node24 \
+    node24 npm-node24 corepack \
     git-lite jq pkgconf \
     cmake llvm \
     sqlite3 \
@@ -37,10 +37,10 @@ RUN sed -i '' '/core\/integration-tests/d' Cargo.toml && \
     sed -i '' '/apps\/desktop\/src-tauri/d' Cargo.toml && \
     rm -f rust-toolchain.toml
 
-# Build frontend
-# --ignore-scripts skips @parcel/watcher and @sentry/cli postinstalls which hang on FreeBSD
+# Build frontend (Yarn 4 via corepack; YARN_ENABLE_SCRIPTS=0 skips @parcel/watcher and @sentry/cli postinstalls)
 # Call vite directly rather than through lerna (lerna hangs indefinitely on FreeBSD)
-RUN yarn install --frozen-lockfile --ignore-scripts && \
+RUN COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack enable && \
+    YARN_ENABLE_SCRIPTS=0 YARN_NPM_MINIMAL_AGE_GATE=0 yarn install --immutable && \
     cd apps/web && node /build/node_modules/.bin/vite build
 
 # Build server binary
