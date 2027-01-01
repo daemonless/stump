@@ -3,7 +3,7 @@ name: stump
 x-daemonless:
   title: "Stump"
   icon: ":simple-bookstack:"
-  category: "Media Servers"
+  category: "Media & Photos"
   description: "A free and open source comics, manga and digital book server with OPDS support."
   upstream_url: "https://github.com/stumpapp/stump"
   web_url: "https://stumpapp.dev"
